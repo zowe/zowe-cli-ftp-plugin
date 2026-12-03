@@ -5,6 +5,7 @@ All notable changes to the z/OS FTP Plug-in for Zowe CLI will be documented in t
 ## Recent Changes
 
 - Hardened destination directory checks in the `download all-spool-by-jobid` command. [#247](https://github.com/zowe/zowe-cli-ftp-plugin/pull/247)
+- BugFix: Updated dependencies for technical currency. [#251](https://github.com/zowe/zowe-cli-ftp-plugin/pull/251)
 
 ## `3.1.1`
 
