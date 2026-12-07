@@ -12,9 +12,12 @@
   ],
   "description": "Data set, USS, and Jobs functionality via FTP for Zowe CLI",
   "main": "lib/index.js",
+  "engines": {
+    "node": ">=22.11.0"
+  },
   "scripts": {
     "build": "npm run clean && npm run license && tsc --pretty && npm run lint && npm run checkTestsCompile && npm run circularDependencyCheck",
-    "clean": "rimraf lib",
+    "clean": "node -e \"require('node:fs').rmSync('lib', { recursive: true, force: true, maxRetries: 3 })\"",
     "license": "node ./scripts/updateLicense.js",
     "watch": "tsc --pretty --watch",
     "lint": "eslint \"src/**/*.ts\" \"**/__tests__/**/*.ts\"",
@@ -24,10 +27,10 @@
     "checkTestsCompile": "echo \"Checking that test source compiles...\" && tsc --project __tests__/test-tsconfig.json --noEmit ",
     "circularDependencyCheck": "madge -c lib",
     "test": "npm run test:unit && npm run test:integration && npm run test:system",
-    "test:unit": "env-cmd -f __tests__/__resources__/env/unit.env jest .*/__unit__/.* --coverage",
-    "test:integration": "env-cmd -f __tests__/__resources__/env/integration.env jest .*/__integration__/.* --no-coverage",
-    "test:system": "env-cmd -f __tests__/__resources__/env/system.env jest .*/__system__/.* --no-coverage --runInBand",
-    "installPlugin": "npm install && rimraf lib && npm run build && zowe plugins install .",
+    "test:unit": "env-cmd -f __tests__/__resources__/env/unit.env -- jest .*/__unit__/.* --coverage",
+    "test:integration": "env-cmd -f __tests__/__resources__/env/integration.env -- jest .*/__integration__/.* --no-coverage",
+    "test:system": "env-cmd -f __tests__/__resources__/env/system.env -- jest .*/__system__/.* --no-coverage --runInBand",
+    "installPlugin": "npm install && npm run build && zowe plugins install .",
     "typedoc": "typedoc --out ./docs/typedoc/ ./src/ --disableOutputCheck"
   },
   "imperative": {
@@ -53,12 +56,12 @@
     "@zowe/cli": "^8.42.0",
     "@zowe/cli-test-utils": "^8.44.0",
     "@zowe/imperative": "^8.44.0",
-    "env-cmd": "^10.1.0",
+    "env-cmd": "^11.0.0",
     "eslint": "^8.57.0",
     "eslint-plugin-deprecation": "^3.0.0",
     "eslint-plugin-jest": "^27.9.0",
     "eslint-plugin-unused-imports": "^3.1.0",
-    "glob": "^7.2.3",
+    "glob": "^14.0.6",
     "jest": "^29.7.0",
     "jest-cli": "^29.7.0",
     "jest-environment-node": "^29.7.0",
@@ -66,8 +69,7 @@
     "jest-html-reporter": "^3.10.2",
     "jest-junit": "^17.0.0",
     "jest-stare": "^2.5.3",
-    "madge": "^6.1.0",
-    "rimraf": "^5.0.5",
+    "madge": "^8.0.0",
     "ts-jest": "^29.1.2",
     "typedoc": "^0.25.10",
     "typescript": "^5.3.3"

@@ -20,6 +20,8 @@ You can use the plug-in to perform various tasks:
 
 Before you install the plug-in, meet the following requirements:
 
+* Install Node.js 22.11.0 or later.
+
 * Install Zowe CLI on your PC.
 
     **Note:** For more information, see [Installing Zowe CLI](https://docs.zowe.org/active-development/user-guide/cli-installcli.html).

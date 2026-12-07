@@ -27,6 +27,9 @@ jobs:
           - windows-latest
           - ubuntu-latest
           - ${{ github.event.inputs.macos-type || 'macos-15'}}
+        include:
+          - os: ubuntu-latest
+            node-version: 22.11.0
     env:
       OS: ${{ matrix.os }}
       NODE: ${{ matrix.node-version }}
