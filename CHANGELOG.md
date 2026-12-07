@@ -2,6 +2,10 @@
 
 All notable changes to the z/OS FTP Plug-in for Zowe CLI will be documented in this file.
 
+## Recent Changes
+
+- Set the minimum Node.js version to 22.11.0 to match Zowe CLI. Updated `glob`, `madge`, and `env-cmd`, and removed the direct dependency on `rimraf`.
+
 ## `3.1.2`
 
 - Hardened destination directory checks in the `download all-spool-by-jobid` command. [#247](https://github.com/zowe/zowe-cli-ftp-plugin/pull/247)
