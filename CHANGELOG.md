@@ -2,7 +2,7 @@
 
 All notable changes to the z/OS FTP Plug-in for Zowe CLI will be documented in this file.
 
-## Recent Changes
+## `3.1.3`
 
 - Updated dependencies. [#253](https://github.com/zowe/zowe-cli-ftp-plugin/pull/253)
 
