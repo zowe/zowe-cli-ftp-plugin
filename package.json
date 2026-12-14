@@ -76,6 +76,9 @@
     "typedoc": "^0.25.13",
     "typescript": "^5.4.5"
   },
+  "overrides": {
+    "glob": "$glob"
+  },
   "packageManager": "npm@10.9.8",
   "jest": {
     "modulePathIgnorePatterns": [
