@@ -77,7 +77,10 @@
     "typescript": "^5.4.5"
   },
   "overrides": {
-    "glob": "$glob"
+    "glob": "$glob",
+    "test-exclude@6": {
+      "glob": "^7.1.4"
+    }
   },
   "packageManager": "npm@10.9.8",
   "jest": {
